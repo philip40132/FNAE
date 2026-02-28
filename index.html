@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Five Nights at Epsteins</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: white;
+      font-family: Arial;
+      overflow: hidden;
+    }
+
+    #game {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      background: url('office.jpg') center/cover no-repeat;
+    }
+
+    #cameraView {
+      display: none;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: url('cam1.jpg') center/cover no-repeat;
+    }
+
+    #ui {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+    }
+
+    button {
+      padding: 10px;
+      margin: 5px;
+      cursor: pointer;
+    }
+
+    #power {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+
+    #clock {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 24px;
+    }
+
+    #jumpscare {
+      display: none;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: red;
+      font-size: 60px;
+      text-align: center;
+      line-height: 100vh;
+    }
+  </style>
+</head>
+<body>
+
+<div id="game">
+  <div id="cameraView"></div>
+
+  <div id="ui">
+    <button onclick="toggleCamera()">Camera</button>
+  </div>
+
+  <div id="power">Power: 100%</div>
+  <div id="clock">12 AM</div>
+
+  <div id="jumpscare">JUMPSCARE!</div>
+</div>
+
+<script>
+let power = 100;
+let hour = 12;
+let enemyPosition = 0;
+let cameraOpen = false;
+
+const cameraView = document.getElementById("cameraView");
+const powerDisplay = document.getElementById("power");
+const clockDisplay = document.getElementById("clock");
+const jumpscare = document.getElementById("jumpscare");
+
+function toggleCamera() {
+  cameraOpen = !cameraOpen;
+  cameraView.style.display = cameraOpen ? "block" : "none";
+  if (cameraOpen) {
+    cameraView.style.backgroundImage = "url('cam" + (enemyPosition + 1) + ".jpg')";
+  }
+}
+
+// Power drain
+setInterval(() => {
+  power -= cameraOpen ? 2 : 1;
+  if (power <= 0) {
+    triggerJumpscare();
+  }
+  powerDisplay.innerText = "Power: " + power + "%";
+}, 1000);
+
+// Clock system
+setInterval(() => {
+  hour++;
+  if (hour > 6) {
+    alert("You survived the night!");
+    location.reload();
+  }
+  clockDisplay.innerText = hour + " AM";
+}, 10000);
+
+// Enemy movement
+setInterval(() => {
+  if (Math.random() < 0.3) {
+    enemyPosition++;
+  }
+  if (enemyPosition >= 3) {
+    triggerJumpscare();
+  }
+}, 5000);
+
+function triggerJumpscare() {
+  jumpscare.style.display = "block";
+  setTimeout(() => {
+    location.reload();
+  }, 2000);
+}
+</script>
+
+</body>
+</html>
